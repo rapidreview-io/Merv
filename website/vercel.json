@@ -1,49 +1,36 @@
 {
-  "framework": "vite",
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "true",
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "headers": [
+  "routes": [
     {
-      "source": "/(.*)",
-      "headers": [
+      "src": "/(.*)",
+      "headers": {
+        "X-Content-Type-Options": "nosniff",
+        "Referrer-Policy": "strict-origin-when-cross-origin",
+        "X-Frame-Options": "DENY"
+      },
+      "continue": true
+    },
+    { "src": "/", "status": 307, "headers": { "Location": "/ui/" } },
+    {
+      "src": "/board-guest(/.*)?",
+      "dest": "https://merv-board.eastus2.cloudapp.azure.com/board-guest$1",
+      "transforms": [
         {
-          "key": "X-Content-Type-Options",
-          "value": "nosniff"
-        },
-        {
-          "key": "Referrer-Policy",
-          "value": "strict-origin-when-cross-origin"
-        },
-        {
-          "key": "X-Frame-Options",
-          "value": "DENY"
+          "type": "request.headers",
+          "op": "set",
+          "target": { "key": "x-merv-proxy" },
+          "args": "$MERV_GUEST_PROXY_SECRET",
+          "env": ["MERV_GUEST_PROXY_SECRET"]
         }
       ]
-    }
-  ],
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/ui/",
-      "permanent": false
-    }
-  ],
-  "rewrites": [
-    {
-      "source": "/desk/",
-      "destination": "https://merv-board.eastus2.cloudapp.azure.com/desk"
     },
-    {
-      "source": "/ui",
-      "destination": "https://merv-board.eastus2.cloudapp.azure.com/ui/index.html"
-    },
-    {
-      "source": "/ui/",
-      "destination": "https://merv-board.eastus2.cloudapp.azure.com/ui/index.html"
-    },
-    {
-      "source": "/:path*",
-      "destination": "https://merv-board.eastus2.cloudapp.azure.com/:path*"
-    }
+    { "src": "/desk/", "dest": "https://merv-board.eastus2.cloudapp.azure.com/desk" },
+    { "src": "/ui/?", "dest": "https://merv-board.eastus2.cloudapp.azure.com/ui/index.html" },
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "https://merv-board.eastus2.cloudapp.azure.com/$1" }
   ]
 }

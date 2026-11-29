@@ -1,33 +1,10 @@
 {
   "name": "merv-website",
   "private": true,
-  "version": "1.0.0",
-  "type": "module",
-  "engines": {
-    "node": ">=22"
-  },
+  "version": "2.0.0",
+  "description": "runmerv.com's front door: every page is the board app's (see vercel.json); only robots, the sitemap and the favicon are served here.",
   "scripts": {
-    "dev": "vite --host 127.0.0.1",
-    "test": "node --test api/*.test.mjs",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs",
-    "preview": "vite preview --host 127.0.0.1"
-  },
-  "dependencies": {
-    "@fontsource/dm-sans": "^5.3.0",
-    "@fontsource/ibm-plex-mono": "^5.3.0",
-    "@radix-ui/colors": "^3.0.0",
-    "lucide-react": "^0.468.0",
-    "react": "^19.1.0",
-    "react-dom": "^19.1.0"
-  },
-  "devDependencies": {
-    "@types/react": "^19.0.8",
-    "@types/react-dom": "^19.0.3",
-    "@vitejs/plugin-react": "^4.3.4",
-    "esbuild": "^0.28.2",
-    "prettier": "^3.9.9",
-    "sharp": "^0.35.5",
-    "typescript": "^5.7.3",
-    "vite": "^6.1.0"
+    "build": "rm -rf dist && cp -R public dist",
+    "test": "node --test check.test.mjs"
   }
 }
