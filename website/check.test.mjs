@@ -11,6 +11,12 @@ test('the root opens the board app', () => {
   assert.equal(route('/').status, 307);
   assert.equal(route('/').headers.Location, '/ui/');
 });
+test('the old site\'s addresses lead to the new landing, never a dead end', () => {
+  assert.deepEqual([route('/index\\.html').status, route('/index\\.html').headers.Location], [308, '/']);
+  assert.deepEqual([route('/social\\.png').status, route('/social\\.png').headers.Location], [308, '/ui/og.png']);
+  const at = (src) => config.routes.findIndex((each) => each.src === src);
+  assert.ok(at('/index\\.html') < config.routes.findLastIndex((each) => each.src === '/(.*)'), 'before the board server is asked');
+});
 test('the visitor route sends the proxy secret from the environment', () => {
   const guest = route('/board-guest(/.*)?');
   assert.match(guest.dest, /^https:\/\/merv-board\.eastus2\.cloudapp\.azure\.com\/board-guest\$1$/);

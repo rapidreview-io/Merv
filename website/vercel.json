@@ -14,7 +14,27 @@
       },
       "continue": true
     },
-    { "src": "/", "status": 307, "headers": { "Location": "/ui/" } },
+    {
+      "src": "/",
+      "status": 307,
+      "headers": {
+        "Location": "/ui/"
+      }
+    },
+    {
+      "src": "/index\\.html",
+      "status": 308,
+      "headers": {
+        "Location": "/"
+      }
+    },
+    {
+      "src": "/social\\.png",
+      "status": 308,
+      "headers": {
+        "Location": "/ui/og.png"
+      }
+    },
     {
       "src": "/board-guest(/.*)?",
       "dest": "https://merv-board.eastus2.cloudapp.azure.com/board-guest$1",
@@ -22,15 +42,30 @@
         {
           "type": "request.headers",
           "op": "set",
-          "target": { "key": "x-merv-proxy" },
+          "target": {
+            "key": "x-merv-proxy"
+          },
           "args": "$MERV_GUEST_PROXY_SECRET",
-          "env": ["MERV_GUEST_PROXY_SECRET"]
+          "env": [
+            "MERV_GUEST_PROXY_SECRET"
+          ]
         }
       ]
     },
-    { "src": "/desk/", "dest": "https://merv-board.eastus2.cloudapp.azure.com/desk" },
-    { "src": "/ui/?", "dest": "https://merv-board.eastus2.cloudapp.azure.com/ui/index.html" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "https://merv-board.eastus2.cloudapp.azure.com/$1" }
+    {
+      "src": "/desk/",
+      "dest": "https://merv-board.eastus2.cloudapp.azure.com/desk"
+    },
+    {
+      "src": "/ui/?",
+      "dest": "https://merv-board.eastus2.cloudapp.azure.com/ui/index.html"
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "https://merv-board.eastus2.cloudapp.azure.com/$1"
+    }
   ]
 }
