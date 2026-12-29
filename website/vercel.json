@@ -15,6 +15,13 @@
       "continue": true
     },
     {
+      "src": "/ui/try/?",
+      "headers": {
+        "X-Frame-Options": "SAMEORIGIN"
+      },
+      "continue": true
+    },
+    {
       "src": "/",
       "status": 307,
       "headers": {

@@ -17,6 +17,10 @@ test('the old site\'s addresses lead to the new landing, never a dead end', () =
   const at = (src) => config.routes.findIndex((each) => each.src === src);
   assert.ok(at('/index\\.html') < config.routes.findLastIndex((each) => each.src === '/(.*)'), 'before the board server is asked');
 });
+test('only the front page\'s own live board may stand in a frame, and only on this site', () => {
+  const framed = config.routes.filter((each) => each.headers?.['X-Frame-Options'] === 'SAMEORIGIN');
+  assert.deepEqual([route('/(.*)').headers['X-Frame-Options'], framed.map((each) => each.src)], ['DENY', ['/ui/try/?']]);
+});
 test('the visitor route sends the proxy secret from the environment', () => {
   const guest = route('/board-guest(/.*)?');
   assert.match(guest.dest, /^https:\/\/merv-board\.eastus2\.cloudapp\.azure\.com\/board-guest\$1$/);
